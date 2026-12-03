@@ -20,8 +20,40 @@ import './styles.css';
 
 type Page = 'home' | 'preis' | 'kontakt';
 
-export default function App() {
-  const [page, setPage] = useState<Page>('home');
+// Eigene Adressen je Seite (wichtig für Google): /, /preis, /kontakt
+const PAGE_PATH: Record<Page, string> = { home: '/', preis: '/preis', kontakt: '/kontakt' };
+export const PAGE_TITLE: Record<Page, string> = {
+  home: 'HEXE – Eine Software. Unendlich individuell.',
+  preis: 'Preis-Modelle – HEXE Software',
+  kontakt: 'Kontakt – HEXE Software',
+};
+export function pageFromPath(path: string): Page {
+  if (path.startsWith('/preis')) return 'preis';
+  if (path.startsWith('/kontakt')) return 'kontakt';
+  return 'home';
+}
+
+export default function App({ initialPath }: { initialPath?: string }) {
+  const [page, setPage] = useState<Page>(() =>
+    pageFromPath(initialPath ?? (typeof window !== 'undefined' ? window.location.pathname : '/')),
+  );
+
+  // Seite wechseln und Adresse im Browser mitführen (in der Kessel-Vorschau wird das sicher übersprungen).
+  const navigate = (next: Page) => {
+    setPage(next);
+    try {
+      if (window.location.pathname !== PAGE_PATH[next]) window.history.pushState(null, '', PAGE_PATH[next]);
+      document.title = PAGE_TITLE[next];
+    } catch {
+      /* Vorschau ohne echte Adresse */
+    }
+  };
+
+  useEffect(() => {
+    const onBack = () => setPage(pageFromPath(window.location.pathname));
+    window.addEventListener('popstate', onBack);
+    return () => window.removeEventListener('popstate', onBack);
+  }, []);
   const [scrollToFeatures, setScrollToFeatures] = useState(false);
   const featuresRef = useRef<HTMLDivElement>(null);
 
@@ -36,13 +68,13 @@ export default function App() {
   }, [page, scrollToFeatures]);
 
   const goHome = () => {
-    setPage('home');
+    navigate('home');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const goFunktionen = () => {
     if (page !== 'home') {
-      setPage('home');
+      navigate('home');
       setScrollToFeatures(true);
     } else if (featuresRef.current) {
       featuresRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -50,12 +82,12 @@ export default function App() {
   };
 
   const goPreis = () => {
-    setPage('preis');
+    navigate('preis');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const goKontakt = () => {
-    setPage('kontakt');
+    navigate('kontakt');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -139,15 +171,15 @@ export default function App() {
             <span>HEXE</span>
           </button>
           <nav className="hexe-nav">
-            <button type="button" onClick={goFunktionen} className="hexe-nav-link">
+            <a href="/#funktionen" onClick={(e) => { e.preventDefault(); goFunktionen(); }} className="hexe-nav-link">
               Funktionen
-            </button>
-            <button type="button" onClick={goPreis} className="hexe-nav-link">
+            </a>
+            <a href="/preis" onClick={(e) => { e.preventDefault(); goPreis(); }} className="hexe-nav-link">
               Preis
-            </button>
-            <button type="button" onClick={goKontakt} className="hexe-nav-link">
+            </a>
+            <a href="/kontakt" onClick={(e) => { e.preventDefault(); goKontakt(); }} className="hexe-nav-link">
               Kontakt
-            </button>
+            </a>
           </nav>
           <button type="button" onClick={goKontakt} className="hexe-btn hexe-btn-small">
             Anfrage senden
