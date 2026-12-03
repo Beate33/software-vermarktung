@@ -1,0 +1,3 @@
+/* Tailwind ohne Grund-Reset, damit die eigenen Styles des Entwurfs unverändert wirken. */
+@import "tailwindcss/theme" layer(theme);
+@import "tailwindcss/utilities" layer(utilities);

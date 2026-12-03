@@ -1,0 +1,446 @@
+import React, { useState, useRef, useEffect } from 'react';
+import {
+  Sparkles,
+  Users,
+  FileText,
+  Settings2,
+  Wand2,
+  CheckCircle2,
+  Mail,
+  ArrowRight,
+  Send,
+  Zap,
+  LayoutGrid,
+  ShieldCheck,
+  Layers,
+  Globe,
+  Gem,
+} from 'lucide-react';
+import './styles.css';
+
+type Page = 'home' | 'preis' | 'kontakt';
+
+export default function App() {
+  const [page, setPage] = useState<Page>('home');
+  const [scrollToFeatures, setScrollToFeatures] = useState(false);
+  const featuresRef = useRef<HTMLDivElement>(null);
+
+  const [formData, setFormData] = useState({ name: '', email: '', nachricht: '' });
+  const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    if (page === 'home' && scrollToFeatures && featuresRef.current) {
+      featuresRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setScrollToFeatures(false);
+    }
+  }, [page, scrollToFeatures]);
+
+  const goHome = () => {
+    setPage('home');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const goFunktionen = () => {
+    if (page !== 'home') {
+      setPage('home');
+      setScrollToFeatures(true);
+    } else if (featuresRef.current) {
+      featuresRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  const goPreis = () => {
+    setPage('preis');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const goKontakt = () => {
+    setPage('kontakt');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!formData.name || !formData.email) return;
+    setSubmitted(true);
+  };
+
+  const features = [
+    {
+      icon: Users,
+      title: 'Kundenverwaltung',
+      text: 'Alle Kontakte, Verläufe und Informationen deiner Kunden übersichtlich an einem Ort – immer griffbereit.',
+    },
+    {
+      icon: FileText,
+      title: 'Rechnungen & Angebote',
+      text: 'Automatisiertes Erstellen von Angeboten und Rechnungen – schnell, korrekt und ohne doppelten Aufwand.',
+    },
+    {
+      icon: Settings2,
+      title: 'Komplett individuell',
+      text: 'Hexe passt sich deinem Betrieb an, nicht umgekehrt. So einzigartig wie dein Unternehmen.',
+    },
+    {
+      icon: LayoutGrid,
+      title: 'Alles aus einer Hand',
+      text: 'Eine Software statt vieler Insellösungen – dein kompletter Arbeitsalltag gebündelt an einem Ort.',
+    },
+  ];
+
+  const benefits = [
+    'Weniger Zeitaufwand für Verwaltung',
+    'Keine doppelte Dateneingabe mehr',
+    'Zugeschnitten auf dein individuelles Geschäft',
+    'Wächst mit deinen Anforderungen mit',
+  ];
+
+  const pricingModelle = [
+    {
+      icon: Layers,
+      title: 'Rollen-Lösung',
+      text: 'Verschiedene Nutzerrollen mit genau den Rechten und Ansichten, die dein Team wirklich braucht – vom Azubi bis zur Geschäftsführung.',
+    },
+    {
+      icon: Gem,
+      title: 'Vorkonfigurierte Kauf-Version',
+      text: 'Eine für dich individuell eingerichtete Version von Hexe – fertig abgestimmt auf deine Prozesse, startklar übergeben.',
+    },
+    {
+      icon: Globe,
+      title: 'Freie Web-Version',
+      text: 'Die webbasierte Software frei nutzen und dir dein eigenes Hexe aufbauen. Dafür fällt einmalig eine Anschaffungsgebühr an, die laufende Nutzung wird danach individuell geregelt.',
+    },
+    {
+      icon: ShieldCheck,
+      title: 'Sonderlösung',
+      text: 'Besondere Anforderungen, besondere Lösung: Wir entwickeln gemeinsam ein Konzept, das genau zu deinem Unternehmen passt.',
+    },
+  ];
+
+  const pricingHighlights = [
+    'Keine versteckten Kosten',
+    'Keine Tages-Limits',
+    'Individuelle Abrechnung',
+  ];
+
+  return (
+    <div className="hexe-page">
+      {/* Header */}
+      <header className="hexe-header">
+        <div className="hexe-container hexe-header-inner">
+          <button type="button" className="hexe-logo hexe-logo-btn" onClick={goHome}>
+            <Wand2 size={22} strokeWidth={2} />
+            <span>HEXE</span>
+          </button>
+          <nav className="hexe-nav">
+            <button type="button" onClick={goFunktionen} className="hexe-nav-link">
+              Funktionen
+            </button>
+            <button type="button" onClick={goPreis} className="hexe-nav-link">
+              Preis
+            </button>
+            <button type="button" onClick={goKontakt} className="hexe-nav-link">
+              Kontakt
+            </button>
+          </nav>
+          <button type="button" onClick={goKontakt} className="hexe-btn hexe-btn-small">
+            Anfrage senden
+          </button>
+        </div>
+      </header>
+
+      {page === 'home' && (
+        <>
+          {/* Hero */}
+          <section className="hexe-hero">
+            <div className="hexe-container hexe-hero-inner">
+              <div className="hexe-badge">
+                <Sparkles size={14} />
+                <span>All-in-One für deinen Arbeitsalltag</span>
+              </div>
+              <h1 className="hexe-hero-title">
+                Eine Software. <span className="hexe-highlight">Unendlich individuell.</span>
+              </h1>
+              <p className="hexe-hero-sub">
+                Hexe vereint Kundenverwaltung, automatische Rechnungen und Angebote in einer
+                Lösung – perfekt abgestimmt auf dich und so unterschiedlich wie dein
+                Unternehmen selbst.
+              </p>
+              <div className="hexe-hero-actions">
+                <button type="button" onClick={goKontakt} className="hexe-btn hexe-btn-primary">
+                  Jetzt unverbindlich anfragen
+                  <ArrowRight size={18} />
+                </button>
+                <button type="button" onClick={goFunktionen} className="hexe-btn hexe-btn-ghost">
+                  Funktionen entdecken
+                </button>
+              </div>
+            </div>
+            <div className="hexe-hero-glow" aria-hidden="true" />
+          </section>
+
+          {/* Features */}
+          <section className="hexe-section" id="funktionen" ref={featuresRef}>
+            <div className="hexe-container">
+              <div className="hexe-section-head">
+                <span className="hexe-eyebrow">Funktionen</span>
+                <h2>Alles, was deinen Alltag leichter macht</h2>
+                <p>
+                  Hexe bündelt die wichtigsten Werkzeuge für dein Tagesgeschäft – individuell
+                  konfiguriert für dein Unternehmen.
+                </p>
+              </div>
+
+              <div className="hexe-features-layout">
+                <div className="hexe-feature-grid">
+                  {features.map((f) => (
+                    <div className="hexe-feature-card" key={f.title}>
+                      <div className="hexe-feature-icon">
+                        <f.icon size={22} strokeWidth={2} />
+                      </div>
+                      <h3>{f.title}</h3>
+                      <p>{f.text}</p>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="hexe-illustrations" aria-hidden="true">
+                  <div className="hexe-illustration hexe-illustration-a">
+                    <span className="hexe-illustration-ring hexe-illustration-ring-a" />
+                    <span className="hexe-blob hexe-blob-1" />
+                    <span className="hexe-blob hexe-blob-2" />
+                    <span className="hexe-blob hexe-blob-3" />
+                    <span className="hexe-illustration-line hexe-illustration-line-a" />
+                    <span className="hexe-illustration-grid" />
+                    <div className="hexe-illustration-icon">
+                      <Wand2 size={30} strokeWidth={1.8} />
+                    </div>
+                    <div className="hexe-illustration-badge hexe-illustration-badge-a">
+                      <CheckCircle2 size={14} />
+                    </div>
+                  </div>
+                  <div className="hexe-illustration hexe-illustration-b">
+                    <span className="hexe-illustration-ring hexe-illustration-ring-b" />
+                    <span className="hexe-blob hexe-blob-4" />
+                    <span className="hexe-blob hexe-blob-5" />
+                    <span className="hexe-illustration-line hexe-illustration-line-b" />
+                    <span className="hexe-illustration-grid" />
+                    <div className="hexe-illustration-icon">
+                      <Zap size={28} strokeWidth={1.8} />
+                    </div>
+                    <div className="hexe-illustration-badge hexe-illustration-badge-b">
+                      <Sparkles size={14} />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Echtes Beispielbild aus der Software */}
+              <figure className="hexe-screenshot">
+                <div className="hexe-screenshot-frame">
+                  <img
+                    src="/images/screenshot-2026-12-02-183946.png"
+                    alt="Beispielansicht aus der Software Hexe"
+                    className="hexe-screenshot-img"
+                  />
+                </div>
+                <figcaption className="hexe-screenshot-caption">
+                  Beispielansicht aus der Software Hexe
+                </figcaption>
+              </figure>
+            </div>
+          </section>
+
+          {/* Benefits / Individualität */}
+          <section className="hexe-section hexe-section-alt">
+            <div className="hexe-container hexe-benefits">
+              <div className="hexe-benefits-text">
+                <span className="hexe-eyebrow">So individuell wie du</span>
+                <h2>Zugeschnitten auf dein Business – nicht umgekehrt</h2>
+                <p>
+                  Egal aus welcher Branche: Hexe wird an deine Prozesse angepasst, statt dich
+                  zu zwingen, dich an starre Vorlagen zu halten.
+                </p>
+                <ul className="hexe-benefit-list">
+                  {benefits.map((b) => (
+                    <li key={b}>
+                      <CheckCircle2 size={18} />
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="hexe-benefits-visual">
+                <div className="hexe-visual-card">
+                  <Zap size={28} />
+                  <span>Automatisiert</span>
+                </div>
+                <div className="hexe-visual-card">
+                  <Users size={28} />
+                  <span>Kundennah</span>
+                </div>
+                <div className="hexe-visual-card">
+                  <FileText size={28} />
+                  <span>Papierlos</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Kurzer Preis-Hinweis mit Link zur Preis-Seite */}
+          <section className="hexe-section hexe-pricing">
+            <div className="hexe-container hexe-pricing-inner">
+              <span className="hexe-eyebrow hexe-eyebrow-light">Preis</span>
+              <h2>So individuell wie deine Anforderungen</h2>
+              <p>
+                Vier Wege, Hexe zu nutzen – von der Rollen-Lösung bis zur Sonderlösung. Keine
+                versteckten Kosten, keine Limits.
+              </p>
+              <button type="button" onClick={goPreis} className="hexe-btn hexe-btn-primary">
+                Preis-Modelle ansehen
+                <ArrowRight size={18} />
+              </button>
+            </div>
+          </section>
+        </>
+      )}
+
+      {page === 'preis' && (
+        <section className="hexe-section hexe-preis-page">
+          <div className="hexe-container">
+            <div className="hexe-section-head">
+              <span className="hexe-eyebrow">Preis</span>
+              <h2>Vier Wege, Hexe zu nutzen</h2>
+              <p>
+                Jede Lösung wird individuell auf dich zugeschnitten. Wähle die Richtung, die
+                zu deinem Unternehmen passt – den Feinschliff besprechen wir persönlich.
+              </p>
+            </div>
+
+            <div className="hexe-pricing-grid">
+              {pricingModelle.map((m) => (
+                <div className="hexe-pricing-card" key={m.title}>
+                  <div className="hexe-feature-icon">
+                    <m.icon size={22} strokeWidth={2} />
+                  </div>
+                  <h3>{m.title}</h3>
+                  <p>{m.text}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="hexe-pricing-highlights">
+              {pricingHighlights.map((h) => (
+                <div className="hexe-pricing-highlight" key={h}>
+                  <CheckCircle2 size={18} />
+                  <span>{h}</span>
+                </div>
+              ))}
+            </div>
+
+            <p className="hexe-pricing-note">
+              Die laufende Abrechnung gestalten wir individuell und entwickeln sie gemeinsam
+              mit dir weiter – zum Beispiel nach tatsächlichem Verbrauch. Bei der freien
+              Web-Version fällt zusätzlich eine einmalige Anschaffungsgebühr an.
+            </p>
+
+            <div className="hexe-preis-cta">
+              <button type="button" onClick={goKontakt} className="hexe-btn hexe-btn-primary">
+                Persönliches Angebot anfragen
+                <ArrowRight size={18} />
+              </button>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {page === 'kontakt' && (
+        <section className="hexe-section">
+          <div className="hexe-container hexe-contact">
+            <div className="hexe-contact-intro">
+              <span className="hexe-eyebrow">Kontakt</span>
+              <h2>Lust auf einen einfacheren Arbeitsalltag?</h2>
+              <p>
+                Hinterlasse kurz deine Daten – wir melden uns persönlich bei dir und
+                besprechen, wie Hexe zu deinem Unternehmen passt.
+              </p>
+            </div>
+
+            <div className="hexe-contact-form-wrap">
+              {submitted ? (
+                <div className="hexe-success">
+                  <CheckCircle2 size={32} />
+                  <h3>Danke für deine Anfrage!</h3>
+                  <p>Wir melden uns so schnell wie möglich bei dir.</p>
+                </div>
+              ) : (
+                <form className="hexe-form" onSubmit={handleSubmit}>
+                  <div className="hexe-field">
+                    <label htmlFor="name">Name</label>
+                    <input
+                      id="name"
+                      name="name"
+                      type="text"
+                      placeholder="Dein Name"
+                      value={formData.name}
+                      onChange={handleChange}
+                      required
+                    />
+                  </div>
+                  <div className="hexe-field">
+                    <label htmlFor="email">E-Mail</label>
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
+                      placeholder="deine@email.de"
+                      value={formData.email}
+                      onChange={handleChange}
+                      required
+                    />
+                  </div>
+                  <div className="hexe-field">
+                    <label htmlFor="nachricht">Nachricht</label>
+                    <textarea
+                      id="nachricht"
+                      name="nachricht"
+                      rows={4}
+                      placeholder="Erzähl uns kurz von deinem Unternehmen..."
+                      value={formData.nachricht}
+                      onChange={handleChange}
+                    />
+                  </div>
+                  <button type="submit" className="hexe-btn hexe-btn-primary hexe-btn-full">
+                    Anfrage senden
+                    <Send size={18} />
+                  </button>
+                </form>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Footer */}
+      <footer className="hexe-footer">
+        <div className="hexe-container hexe-footer-inner">
+          <button type="button" className="hexe-logo hexe-logo-small hexe-logo-btn" onClick={goHome}>
+            <Wand2 size={18} />
+            <span>HEXE</span>
+          </button>
+          <div className="hexe-footer-contact">
+            <Mail size={16} />
+            <span>kontakt@hexe-software.de</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
