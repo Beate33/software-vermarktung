@@ -102,24 +102,24 @@ export default function App() {
 
   const pricingModelle = [
     {
-      icon: Layers,
-      title: 'Rollen-Lösung',
-      text: 'Verschiedene Nutzerrollen mit genau den Rechten und Ansichten, die dein Team wirklich braucht – vom Azubi bis zur Geschäftsführung.',
-    },
-    {
       icon: Gem,
       title: 'Vorkonfigurierte Kauf-Version',
-      text: 'Eine für dich individuell eingerichtete Version von Hexe – fertig abgestimmt auf deine Prozesse, startklar übergeben.',
+      text: 'Eine komplett für dich vorkonfigurierte Version von Hexe: Sie wird gekauft, direkt an dich übergeben und ist von Anfang an vollständig angebunden – du kannst sofort starten.',
     },
     {
       icon: Globe,
-      title: 'Freie Web-Version',
-      text: 'Die webbasierte Software frei nutzen und dir dein eigenes Hexe aufbauen. Dafür fällt einmalig eine Anschaffungsgebühr an, die laufende Nutzung wird danach individuell geregelt.',
+      title: 'Technik-Affine Lösung',
+      text: 'Für technisch versierte Kunden, die lieber selbst Hand anlegen: eigene externe Datenbank anbinden, eigenes Repository anlegen und Hexe ganz nach eigenen Vorstellungen betreiben. Für die Einrichtung fällt einmalig eine Gebühr an, die laufende Nutzung wird danach individuell geregelt.',
     },
     {
       icon: ShieldCheck,
       title: 'Sonderlösung',
       text: 'Besondere Anforderungen, besondere Lösung: Wir entwickeln gemeinsam ein Konzept, das genau zu deinem Unternehmen passt.',
+    },
+    {
+      icon: Layers,
+      title: 'Rollen-Lösung',
+      text: 'Verschiedene Nutzerrollen mit genau den Rechten und Ansichten, die dein Team wirklich braucht – vom Azubi bis zur Geschäftsführung.',
     },
   ];
 
@@ -299,8 +299,8 @@ export default function App() {
               <span className="hexe-eyebrow hexe-eyebrow-light">Preis</span>
               <h2>So individuell wie deine Anforderungen</h2>
               <p>
-                Vier Wege, Hexe zu nutzen – von der Rollen-Lösung bis zur Sonderlösung. Keine
-                versteckten Kosten, keine Limits.
+                Vier Wege, Hexe zu nutzen – von der startklaren Kauf-Version bis zur
+                Rollen-Lösung. Keine versteckten Kosten, keine Limits.
               </p>
               <button type="button" onClick={goPreis} className="hexe-btn hexe-btn-primary">
                 Preis-Modelle ansehen
@@ -346,8 +346,8 @@ export default function App() {
 
             <p className="hexe-pricing-note">
               Die laufende Abrechnung gestalten wir individuell und entwickeln sie gemeinsam
-              mit dir weiter – zum Beispiel nach tatsächlichem Verbrauch. Bei der freien
-              Web-Version fällt zusätzlich eine einmalige Anschaffungsgebühr an.
+              mit dir weiter – zum Beispiel nach tatsächlichem Verbrauch. Bei der
+              Technik-Affinen Lösung fällt zusätzlich eine einmalige Anschaffungsgebühr an.
             </p>
 
             <div className="hexe-preis-cta">
@@ -436,11 +436,10 @@ export default function App() {
           </button>
           <div className="hexe-footer-contact">
             <Mail size={16} />
-            <span>kontakt@hexe-software.de</span>
+            <span>{"hexe@beatehauk.de"}</span>
           </div>
         </div>
       </footer>
     </div>
   );
 }
-
