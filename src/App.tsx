@@ -15,25 +15,36 @@ import {
   Globe,
   Menu,
   X,
+  AlertTriangle,
 } from 'lucide-react';
 import './styles.css';
 import './styles-preis.css';
 import './styles-illustrations.css';
+import './styles-kontakt.css';
 
-type Page = 'home' | 'preis' | 'kontakt';
+type Page = 'home' | 'preis' | 'kontakt' | 'datenschutz';
 
-// Eigene Adressen je Seite (wichtig für Google): /, /preis, /kontakt
-const PAGE_PATH: Record<Page, string> = { home: '/', preis: '/preis', kontakt: '/kontakt' };
+// Eigene Adressen je Seite (wichtig für Google): /, /preis, /kontakt, /datenschutz
+const PAGE_PATH: Record<Page, string> = {
+  home: '/',
+  preis: '/preis',
+  kontakt: '/kontakt',
+  datenschutz: '/datenschutz',
+};
 export const PAGE_TITLE: Record<Page, string> = {
   home: 'HEXE – Eine Software. Unendlich individuell.',
   preis: 'Preise – HEXE Software',
   kontakt: 'Kontakt – HEXE Software',
+  datenschutz: 'Datenschutz – HEXE Software',
 };
 export function pageFromPath(path: string): Page {
   if (path.startsWith('/preis')) return 'preis';
   if (path.startsWith('/kontakt')) return 'kontakt';
+  if (path.startsWith('/datenschutz')) return 'datenschutz';
   return 'home';
 }
+
+type SendStatus = 'idle' | 'sending' | 'success' | 'error';
 
 export default function App({ initialPath }: { initialPath?: string }) {
   const [page, setPage] = useState<Page>(() =>
@@ -61,8 +72,10 @@ export default function App({ initialPath }: { initialPath?: string }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const featuresRef = useRef<HTMLDivElement>(null);
 
-  const [formData, setFormData] = useState({ name: '', email: '', nachricht: '' });
-  const [submitted, setSubmitted] = useState(false);
+  const [formData, setFormData] = useState({ name: '', email: '', nachricht: '', website: '' });
+  const [status, setStatus] = useState<SendStatus>('idle');
+  // Zeitpunkt, zu dem das Formular geladen wurde – für den versteckten Spam-Schutz
+  const loadedAtRef = useRef<number>(Date.now() / 1000);
 
   useEffect(() => {
     if (page === 'home' && scrollToFeatures && featuresRef.current) {
@@ -96,15 +109,46 @@ export default function App({ initialPath }: { initialPath?: string }) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const goDatenschutz = () => {
+    navigate('datenschutz');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.email) return;
-    setSubmitted(true);
+    if (!formData.name || !formData.email || status === 'sending') return;
+
+    setStatus('sending');
+
+    try {
+      const body = new FormData();
+      body.append('name', formData.name);
+      body.append('email', formData.email);
+      body.append('nachricht', formData.nachricht);
+      body.append('website', formData.website);
+      body.append('loaded_at', String(loadedAtRef.current));
+
+      const res = await fetch('/kontakt.php', { method: 'POST', body });
+      let data: { ok?: boolean } | null = null;
+      try {
+        data = await res.json();
+      } catch {
+        data = null;
+      }
+
+      if (res.ok && data && data.ok) {
+        setStatus('success');
+      } else {
+        setStatus('error');
+      }
+    } catch {
+      setStatus('error');
+    }
   };
 
   const features = [
@@ -484,14 +528,24 @@ export default function App({ initialPath }: { initialPath?: string }) {
             </div>
 
             <div className="hexe-contact-form-wrap">
-              {submitted ? (
+              {status === 'success' ? (
                 <div className="hexe-success">
                   <CheckCircle2 size={32} />
                   <h3>Danke für deine Anfrage!</h3>
-                  <p>Wir melden uns so schnell wie möglich bei dir.</p>
+                  <p>Wir melden uns so schnell wie möglich bei dir. Du bekommst außerdem gleich eine kurze Bestätigung per E-Mail.</p>
                 </div>
               ) : (
                 <form className="hexe-form" onSubmit={handleSubmit}>
+                  {status === 'error' && (
+                    <div className="hexe-form-error">
+                      <AlertTriangle size={18} />
+                      <span>
+                        Leider konnte deine Nachricht gerade nicht verschickt werden. Bitte
+                        versuch es noch einmal oder schreib uns direkt an{' '}
+                        <a href="mailto:hexe@beatehauk.de">hexe@beatehauk.de</a>.
+                      </span>
+                    </div>
+                  )}
                   <div className="hexe-field">
                     <label htmlFor="name">Name</label>
                     <input
@@ -527,12 +581,71 @@ export default function App({ initialPath }: { initialPath?: string }) {
                       onChange={handleChange}
                     />
                   </div>
-                  <button type="submit" className="hexe-btn hexe-btn-primary hexe-btn-full">
-                    Anfrage senden
-                    <Send size={18} />
+                  {/* Für Menschen unsichtbares Feld gegen Spam-Roboter */}
+                  <div className="hexe-honeypot" aria-hidden="true">
+                    <label htmlFor="website">Website</label>
+                    <input
+                      id="website"
+                      name="website"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={formData.website}
+                      onChange={handleChange}
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    className="hexe-btn hexe-btn-primary hexe-btn-full"
+                    disabled={status === 'sending'}
+                  >
+                    {status === 'sending' ? 'Wird gesendet …' : 'Anfrage senden'}
+                    {status !== 'sending' && <Send size={18} />}
                   </button>
+                  <p className="hexe-privacy-note">
+                    Deine Daten werden nur zur Beantwortung deiner Anfrage genutzt. Mehr dazu in
+                    der{' '}
+                    <a
+                      href="/datenschutz"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        goDatenschutz();
+                      }}
+                    >
+                      Datenschutzerklärung
+                    </a>
+                    .
+                  </p>
                 </form>
               )}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {page === 'datenschutz' && (
+        <section className="hexe-section">
+          <div className="hexe-container hexe-datenschutz">
+            <span className="hexe-eyebrow">Datenschutz</span>
+            <h2>Datenschutzerklärung</h2>
+            <p>
+              Wenn du das Kontaktformular nutzt, werden die von dir eingegebenen Daten (Name,
+              E-Mail-Adresse, Nachricht) ausschließlich zur Bearbeitung deiner Anfrage verwendet
+              und per E-Mail an Hexe übermittelt. Du erhältst außerdem automatisch eine kurze
+              Bestätigungs-E-Mail.
+            </p>
+            <p>
+              Eine Weitergabe an Dritte findet nicht statt. Die Daten werden nur so lange
+              gespeichert, wie es zur Bearbeitung deiner Anfrage erforderlich ist.
+            </p>
+            <p>
+              Bei Fragen zum Datenschutz wende dich gerne direkt an{' '}
+              <a href="mailto:hexe@beatehauk.de">hexe@beatehauk.de</a>.
+            </p>
+            <div className="hexe-preis-cta">
+              <button type="button" onClick={goKontakt} className="hexe-btn hexe-btn-ghost">
+                Zurück zum Kontakt
+              </button>
             </div>
           </div>
         </section>
