@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import './styles.css';
 import './styles-preis.css';
+import './styles-illustrations.css';
 
 type Page = 'home' | 'preis' | 'kontakt';
 
@@ -272,32 +273,43 @@ export default function App({ initialPath }: { initialPath?: string }) {
                 </div>
 
                 <div className="hexe-illustrations" aria-hidden="true">
+                  {/* Bild 1: Kundenverwaltung – Kontaktkarte mit Liste */}
                   <div className="hexe-illustration hexe-illustration-a">
-                    <span className="hexe-illustration-ring hexe-illustration-ring-a" />
-                    <span className="hexe-blob hexe-blob-1" />
-                    <span className="hexe-blob hexe-blob-2" />
-                    <span className="hexe-blob hexe-blob-3" />
-                    <span className="hexe-illustration-line hexe-illustration-line-a" />
                     <span className="hexe-illustration-grid" />
-                    <div className="hexe-illustration-icon">
-                      <Wand2 size={30} strokeWidth={1.8} />
-                    </div>
-                    <div className="hexe-illustration-badge hexe-illustration-badge-a">
-                      <CheckCircle2 size={14} />
-                    </div>
+                    <svg
+                      className="hexe-illustration-svg"
+                      viewBox="0 0 120 120"
+                      role="img"
+                      aria-label="Kontaktkarte mit Liste als Sinnbild für Kundenverwaltung"
+                    >
+                      <rect x="18" y="16" width="84" height="88" rx="14" className="hexe-illustration-card" />
+                      <circle cx="44" cy="46" r="12" className="hexe-illustration-accent" />
+                      <rect x="62" y="38" width="28" height="6" rx="3" className="hexe-illustration-line-el" />
+                      <rect x="62" y="50" width="20" height="6" rx="3" className="hexe-illustration-line-el-light" />
+                      <rect x="28" y="72" width="64" height="5" rx="2.5" className="hexe-illustration-line-el-light" />
+                      <rect x="28" y="83" width="50" height="5" rx="2.5" className="hexe-illustration-line-el-light" />
+                      <rect x="28" y="94" width="38" height="5" rx="2.5" className="hexe-illustration-line-el-light" />
+                    </svg>
                   </div>
+                  {/* Bild 2: Rechnung/Beleg erledigt – Beleg mit Haken */}
                   <div className="hexe-illustration hexe-illustration-b">
-                    <span className="hexe-illustration-ring hexe-illustration-ring-b" />
-                    <span className="hexe-blob hexe-blob-4" />
-                    <span className="hexe-blob hexe-blob-5" />
-                    <span className="hexe-illustration-line hexe-illustration-line-b" />
                     <span className="hexe-illustration-grid" />
-                    <div className="hexe-illustration-icon">
-                      <Zap size={28} strokeWidth={1.8} />
-                    </div>
-                    <div className="hexe-illustration-badge hexe-illustration-badge-b">
-                      <Sparkles size={14} />
-                    </div>
+                    <svg
+                      className="hexe-illustration-svg"
+                      viewBox="0 0 120 120"
+                      role="img"
+                      aria-label="Beleg mit Haken als Sinnbild für erledigte Rechnungen"
+                    >
+                      <path
+                        d="M32 14 H88 V96 L78 88 L68 96 L58 88 L48 96 L38 88 L32 96 Z"
+                        className="hexe-illustration-card"
+                      />
+                      <rect x="42" y="30" width="36" height="5" rx="2.5" className="hexe-illustration-line-el-light" />
+                      <rect x="42" y="41" width="30" height="5" rx="2.5" className="hexe-illustration-line-el-light" />
+                      <rect x="42" y="52" width="24" height="5" rx="2.5" className="hexe-illustration-line-el-light" />
+                      <circle cx="60" cy="78" r="17" className="hexe-illustration-accent-circle" />
+                      <path d="M52 78 L58 84 L70 70" className="hexe-illustration-check" />
+                    </svg>
                   </div>
                 </div>
               </div>
@@ -542,4 +554,3 @@ export default function App({ initialPath }: { initialPath?: string }) {
     </div>
   );
 }
-

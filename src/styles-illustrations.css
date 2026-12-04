@@ -1,0 +1,48 @@
+/* Eigene gezeichnete Bilder neben den Funktionen-Kacheln (Kundenverwaltung / Rechnung-Beleg) */
+
+.hexe-illustration-svg {
+  position: relative;
+  z-index: 2;
+  width: 108px;
+  height: 108px;
+}
+
+/* Kartenform (Kontaktkarte bzw. Beleg) */
+.hexe-illustration-card {
+  fill: rgba(15, 11, 26, 0.55);
+  stroke: rgba(216, 180, 254, 0.35);
+  stroke-width: 2;
+}
+
+/* Avatar-Kreis auf der Kontaktkarte */
+.hexe-illustration-accent {
+  fill: var(--hexe-accent);
+  opacity: 0.85;
+}
+
+/* Hervorgehobene Textzeile (z. B. Name) */
+.hexe-illustration-line-el {
+  fill: var(--hexe-accent-light);
+  opacity: 0.85;
+}
+
+/* Dezente Textzeilen (Listeneinträge, Beleg-Zeilen) */
+.hexe-illustration-line-el-light {
+  fill: rgba(216, 180, 254, 0.35);
+}
+
+/* Kreis für den Erledigt-Haken auf dem Beleg */
+.hexe-illustration-accent-circle {
+  fill: rgba(250, 204, 21, 0.15);
+  stroke: var(--hexe-accent-gold);
+  stroke-width: 2;
+}
+
+/* Haken-Symbol selbst */
+.hexe-illustration-check {
+  fill: none;
+  stroke: var(--hexe-accent-gold);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
