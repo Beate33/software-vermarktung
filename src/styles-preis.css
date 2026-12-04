@@ -1,0 +1,22 @@
+/* Hinweis über der Beispielansicht: Hexe ist eine einfache Entwicklungssoftware */
+.hexe-dev-note {
+  text-align: center;
+  color: var(--hexe-accent-light);
+  font-size: 14px;
+  font-weight: 600;
+  margin: 36px auto 0;
+  max-width: 560px;
+}
+
+/* Hinweis auf der Preis-Seite: Entwicklungswerkzeug, Code gehört dem Kunden */
+.hexe-tool-note {
+  display: inline-block;
+  margin: 14px auto 0 !important;
+  padding: 10px 18px;
+  border-radius: 12px;
+  background: var(--hexe-surface);
+  border: 1px solid var(--hexe-border);
+  color: var(--hexe-muted);
+  font-size: 13px;
+  max-width: 480px;
+}

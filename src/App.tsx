@@ -17,6 +17,7 @@ import {
   X,
 } from 'lucide-react';
 import './styles.css';
+import './styles-preis.css';
 
 type Page = 'home' | 'preis' | 'kontakt';
 
@@ -139,11 +140,11 @@ export default function App({ initialPath }: { initialPath?: string }) {
     {
       icon: Wand2,
       title: 'HEXE vorkonfiguriert – einfach loslegen',
-      text: 'Du bekommst HEXE fertig eingerichtet und kannst direkt anfangen zu bauen – ob Homepage oder Kundenverwaltung.',
-      prices: ['1 Monat: 111 €', '3 Monate: 333 €'],
+      text: 'Du bekommst HEXE fertig eingerichtet und kannst sofort loslegen. Im Pilot-Preis ist bereits ein Magiekontingent enthalten – die Kraft, die du zum Bauen brauchst.',
+      prices: ['Pilotphase: 49 €'],
       points: [
-        'Inklusive Freiraum zum Bauen: Hexe setzt deine Ideen um – in einem großzügigen, fairen Rahmen',
-        'Danach zahlst du nur, was du wirklich nutzt',
+        'Enthält ein Magiekontingent: die Kraft, die zum Bauen gebraucht wird',
+        'Damit baust du direkt los – kleine Webauftritte, eine komplette Website und mehr',
       ],
       highlight: true,
     },
@@ -158,7 +159,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
     {
       icon: ShieldCheck,
       title: 'Online gehen',
-      text: 'Soll dein Projekt live gehen, schauen wir gemeinsam, was zu dir passt. Für Hosting und IT greife ich auf mein Netzwerk zurück – damit du eine Lösung bekommst, die wirklich zu dir passt.',
+      text: 'Ich biete selbst kein eigenes Hosting an. Du bekommst aber eine Anleitung und meine persönliche Unterstützung beim Online-Gehen – und bei Bedarf vermittle ich dich an IT-Fachleute aus meinem Netzwerk.',
       prices: [],
       points: [],
       highlight: false,
@@ -301,6 +302,11 @@ export default function App({ initialPath }: { initialPath?: string }) {
                 </div>
               </div>
 
+              {/* Hinweis: Hexe ist ein Entwicklungswerkzeug zum direkten Loslegen */}
+              <p className="hexe-dev-note">
+                Hexe ist eine einfache Entwicklungssoftware, mit der du direkt loslegen kannst.
+              </p>
+
               {/* Echtes Beispielbild aus der Software */}
               <figure className="hexe-screenshot">
                 <div className="hexe-screenshot-frame">
@@ -360,7 +366,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
               <h2>Ehrlich bauen, ohne Kleingedrucktes</h2>
               <p>
                 Keine Abos, keine versteckten Credits, keine Überraschungen kurz vor dem Ziel.
-                Steig jetzt in der Pilotphase ein – ab 111 €.
+                Steig jetzt in der Pilotphase ein – für 49 €.
               </p>
               <button type="button" onClick={goPreis} className="hexe-btn hexe-btn-primary">
                 Preise ansehen
@@ -383,6 +389,10 @@ export default function App({ initialPath }: { initialPath?: string }) {
               </p>
               <p className="hexe-pilot-badge">
                 <Sparkles size={14} /> Pilotphase: Steig zu einem besonderen Preis ein und gestalte mit, wie es weitergeht.
+              </p>
+              <p className="hexe-tool-note">
+                HEXE ist ein Entwicklungswerkzeug: Ich biete die Plattform und den Support – der
+                fertige Code und dein System gehören am Ende dir.
               </p>
             </div>
 
