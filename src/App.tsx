@@ -22,25 +22,28 @@ import './styles-preis.css';
 import './styles-illustrations.css';
 import './styles-kontakt.css';
 
-type Page = 'home' | 'preis' | 'kontakt' | 'datenschutz';
+type Page = 'home' | 'preis' | 'kontakt' | 'datenschutz' | 'impressum';
 
-// Eigene Adressen je Seite (wichtig für Google): /, /preis, /kontakt, /datenschutz
+// Eigene Adressen je Seite (wichtig für Google): /, /preis, /kontakt, /datenschutz, /impressum
 const PAGE_PATH: Record<Page, string> = {
   home: '/',
   preis: '/preis',
   kontakt: '/kontakt',
   datenschutz: '/datenschutz',
+  impressum: '/impressum',
 };
 export const PAGE_TITLE: Record<Page, string> = {
   home: 'HEXE – Eine Software. Unendlich individuell.',
   preis: 'Preise – HEXE Software',
   kontakt: 'Kontakt – HEXE Software',
   datenschutz: 'Datenschutz – HEXE Software',
+  impressum: 'Impressum – HEXE Software',
 };
 export function pageFromPath(path: string): Page {
   if (path.startsWith('/preis')) return 'preis';
   if (path.startsWith('/kontakt')) return 'kontakt';
   if (path.startsWith('/datenschutz')) return 'datenschutz';
+  if (path.startsWith('/impressum')) return 'impressum';
   return 'home';
 }
 
@@ -111,6 +114,11 @@ export default function App({ initialPath }: { initialPath?: string }) {
 
   const goDatenschutz = () => {
     navigate('datenschutz');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const goImpressum = () => {
+    navigate('impressum');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -628,20 +636,80 @@ export default function App({ initialPath }: { initialPath?: string }) {
           <div className="hexe-container hexe-datenschutz">
             <span className="hexe-eyebrow">Datenschutz</span>
             <h2>Datenschutzerklärung</h2>
+
             <p>
-              Wenn du das Kontaktformular nutzt, werden die von dir eingegebenen Daten (Name,
-              E-Mail-Adresse, Nachricht) ausschließlich zur Bearbeitung deiner Anfrage verwendet
-              und per E-Mail an Hexe übermittelt. Du erhältst außerdem automatisch eine kurze
-              Bestätigungs-E-Mail.
-            </p>
-            <p>
-              Eine Weitergabe an Dritte findet nicht statt. Die Daten werden nur so lange
-              gespeichert, wie es zur Bearbeitung deiner Anfrage erforderlich ist.
-            </p>
-            <p>
-              Bei Fragen zum Datenschutz wende dich gerne direkt an{' '}
+              Verantwortlich für diese Website und die Verarbeitung deiner Daten ist:
+              <br />
+              Beate Hauk, Uelzener Str. 4, 21406 Melbeck, E-Mail:{' '}
               <a href="mailto:hexe@beatehauk.de">hexe@beatehauk.de</a>.
             </p>
+
+            <p>
+              <strong>Kontaktformular:</strong> Wenn du das Kontaktformular nutzt, werden die von
+              dir eingegebenen Daten (Name, E-Mail-Adresse, Nachricht) ausschließlich zur
+              Bearbeitung deiner Anfrage verwendet und per E-Mail an Hexe übermittelt. Du erhältst
+              außerdem automatisch eine kurze Bestätigungs-E-Mail. Rechtsgrundlage ist dein
+              Interesse an der Beantwortung deiner Anfrage (Art. 6 Abs. 1 lit. b bzw. f DSGVO).
+            </p>
+
+            <p>
+              Eine Weitergabe an Dritte findet nicht statt. Die Daten werden nur so lange
+              gespeichert, wie es zur Bearbeitung deiner Anfrage erforderlich ist, und danach
+              gelöscht.
+            </p>
+
+            <p>
+              <strong>Deine Rechte:</strong> Du hast das Recht auf Auskunft über die zu deiner
+              Person gespeicherten Daten, auf Berichtigung oder Löschung dieser Daten, auf
+              Einschränkung der Verarbeitung sowie auf Widerspruch gegen die Verarbeitung. Zudem
+              hast du das Recht, dich bei einer Datenschutz-Aufsichtsbehörde über die Verarbeitung
+              deiner personenbezogenen Daten zu beschweren.
+            </p>
+
+            <p>
+              Bei Fragen zum Datenschutz oder um eines dieser Rechte auszuüben, wende dich gerne
+              direkt an <a href="mailto:hexe@beatehauk.de">hexe@beatehauk.de</a>.
+            </p>
+
+            <div className="hexe-preis-cta">
+              <button type="button" onClick={goKontakt} className="hexe-btn hexe-btn-ghost">
+                Zurück zum Kontakt
+              </button>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {page === 'impressum' && (
+        <section className="hexe-section">
+          <div className="hexe-container hexe-datenschutz">
+            <span className="hexe-eyebrow">Impressum</span>
+            <h2>Impressum</h2>
+
+            <p>
+              Angaben gemäß § 5 TMG:
+              <br />
+              Beate Hauk
+              <br />
+              Uelzener Str. 4
+              <br />
+              21406 Melbeck
+            </p>
+
+            <p>
+              <strong>Kontakt:</strong>
+              <br />
+              Telefon: 0173 4609838
+              <br />
+              E-Mail: <a href="mailto:hexe@beatehauk.de">hexe@beatehauk.de</a>
+            </p>
+
+            <p>
+              <strong>Haftungshinweis:</strong> Trotz sorgfältiger inhaltlicher Kontrolle
+              übernehme ich keine Haftung für die Inhalte externer Links. Für den Inhalt der
+              verlinkten Seiten sind ausschließlich deren Betreiber verantwortlich.
+            </p>
+
             <div className="hexe-preis-cta">
               <button type="button" onClick={goKontakt} className="hexe-btn hexe-btn-ghost">
                 Zurück zum Kontakt
@@ -658,6 +726,28 @@ export default function App({ initialPath }: { initialPath?: string }) {
             <Wand2 size={18} />
             <span>HEXE</span>
           </button>
+          <nav className="hexe-footer-links" aria-label="Rechtliches">
+            <a
+              href="/impressum"
+              onClick={(e) => {
+                e.preventDefault();
+                goImpressum();
+              }}
+              className="hexe-footer-link"
+            >
+              Impressum
+            </a>
+            <a
+              href="/datenschutz"
+              onClick={(e) => {
+                e.preventDefault();
+                goDatenschutz();
+              }}
+              className="hexe-footer-link"
+            >
+              Datenschutz
+            </a>
+          </nav>
           <div className="hexe-footer-contact">
             <Mail size={16} />
             <span>{"hexe@beatehauk.de"}</span>

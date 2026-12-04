@@ -1,6 +1,12 @@
 <?php
 // Nimmt die Eingaben aus dem Kontaktformular entgegen und verschickt eine E-Mail an Hexe
 // sowie eine kurze automatische Dankes-Mail an die anfragende Person.
+
+// Fehlerausgabe unterdrücken, damit eine PHP-Warnung nicht die JSON-Antwort zerstört
+// (sonst zeigt das Formular fälschlich "Fehler", auch wenn der Versand geklappt hat).
+error_reporting(0);
+ini_set('display_errors', '0');
+
 header('Content-Type: application/json; charset=utf-8');
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -46,8 +52,17 @@ if ($name === '' || $email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL))
     exit;
 }
 
+if (!function_exists('mail')) {
+    http_response_code(500);
+    echo json_encode(['ok' => false, 'error' => 'mail_not_available']);
+    exit;
+}
+
 $empfaenger = 'hexe@beatehauk.de';
 $absender = 'noreply@beatehauk.de';
+
+// Envelope-Absender mitgeben: viele Hoster benötigen das für zuverlässigen Mail-Versand
+$zusatzParameter = '-f' . $absender;
 
 $betreff = '=?UTF-8?B?' . base64_encode('Neue Anfrage über die Hexe-Website') . '?=';
 $text = "Neue Kontaktanfrage über die Hexe-Website:\n\n";
@@ -60,8 +75,9 @@ $headers[] = 'From: Hexe Website <' . $absender . '>';
 $headers[] = 'Reply-To: ' . $email;
 $headers[] = 'Content-Type: text/plain; charset=UTF-8';
 $headers[] = 'MIME-Version: 1.0';
+$headers[] = 'X-Mailer: PHP/' . phpversion();
 
-$versandOk = @mail($empfaenger, $betreff, $text, implode("\r\n", $headers));
+$versandOk = @mail($empfaenger, $betreff, $text, implode("\r\n", $headers), $zusatzParameter);
 
 // Automatische kurze Dankes-Mail an die anfragende Person
 if ($versandOk) {
@@ -75,8 +91,9 @@ if ($versandOk) {
     $dankeHeaders[] = 'From: Hexe <' . $absender . '>';
     $dankeHeaders[] = 'Content-Type: text/plain; charset=UTF-8';
     $dankeHeaders[] = 'MIME-Version: 1.0';
+    $dankeHeaders[] = 'X-Mailer: PHP/' . phpversion();
 
-    @mail($email, $dankeBetreff, $dankeText, implode("\r\n", $dankeHeaders));
+    @mail($email, $dankeBetreff, $dankeText, implode("\r\n", $dankeHeaders), $zusatzParameter);
 }
 
 if ($versandOk) {
