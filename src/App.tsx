@@ -159,7 +159,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
     {
       icon: ShieldCheck,
       title: 'Online gehen',
-      text: 'Ich biete selbst kein eigenes Hosting an. Du bekommst aber eine Anleitung und meine persönliche Unterstützung beim Online-Gehen – und bei Bedarf vermittle ich dich an IT-Fachleute aus meinem Netzwerk.',
+      text: 'Das Online-Gehen ist eine eigene, zusätzliche Leistung – separat und unabhängig vom HEXE-Preis. Bei Bedarf ziehe ich dafür passende IT-Fachleute aus meinem Netzwerk hinzu.',
       prices: [],
       points: [],
       highlight: false,
