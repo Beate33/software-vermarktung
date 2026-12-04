@@ -134,7 +134,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
     {
       icon: Wand2,
       title: 'HEXE vorkonfiguriert – einfach loslegen',
-      text: 'Ich richte HEXE für dich ein und du kannst direkt anfangen zu bauen – ob Homepage oder Kundenverwaltung.',
+      text: 'Du bekommst HEXE fertig eingerichtet und kannst direkt anfangen zu bauen – ob Homepage oder Kundenverwaltung.',
       prices: ['1 Monat: 111 €', '3 Monate: 333 €'],
       points: [
         'Inklusive Freiraum zum Bauen: Hexe setzt deine Ideen um – in einem großzügigen, fairen Rahmen',
@@ -145,7 +145,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
     {
       icon: Globe,
       title: 'Für Fortgeschrittene',
-      text: 'Du hast schon GitHub und eine eigene Datenbank? Dann bindest du sie selbst an und nutzt einfach HEXE. Sprich mich an – wir finden die passenden Konditionen.',
+      text: 'Du hast schon Erfahrung mit GitHub und einer eigenen Datenbank und kannst beides selbst anbinden? Sprich mich an – wir finden die passenden Konditionen für dich.',
       prices: [],
       points: [],
       highlight: false,
