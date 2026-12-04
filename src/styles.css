@@ -804,3 +804,82 @@
     flex-direction: column;
   }
 }
+
+
+/* Preis-Seite: Pilotphase, hervorgehobener Weg, Preise, Vorteile */
+.hexe-pilot-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px !important;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--hexe-surface);
+  border: 1px solid var(--hexe-border);
+  color: var(--hexe-accent-gold) !important;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.hexe-pricing-highlights-row {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: none;
+  margin: 0 auto 36px;
+}
+
+.hexe-pricing-card-highlight {
+  border-color: var(--hexe-accent);
+  box-shadow: 0 12px 40px rgba(168, 85, 247, 0.25);
+  background: linear-gradient(160deg, var(--hexe-surface-light), var(--hexe-surface));
+}
+
+.hexe-price-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.hexe-price {
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: rgba(250, 204, 21, 0.1);
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  color: var(--hexe-accent-gold);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.hexe-price-points {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hexe-price-points li {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 14px;
+  color: var(--hexe-text);
+}
+
+.hexe-price-points svg {
+  color: var(--hexe-accent-gold);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.hexe-vorteile-head {
+  margin: 56px auto 20px;
+}
+
+.hexe-vorteile {
+  max-width: 520px;
+  margin: 0 auto 40px;
+}

@@ -9,8 +9,8 @@ const template = fs.readFileSync('dist/index.html', 'utf8');
 const pages = [
   { url: '/', file: 'index.html', title: 'HEXE – Eine Software. Unendlich individuell.',
     description: 'Kundenverwaltung, automatische Rechnungen und Angebote in einer Software – individuell abgestimmt auf dein Unternehmen.' },
-  { url: '/preis', file: 'preis/index.html', title: 'Preis-Modelle – HEXE Software',
-    description: 'Vier Wege, HEXE zu nutzen: Rollen-Lösung, vorkonfigurierte Kauf-Version, freie Web-Version oder Sonderlösung. Keine versteckten Kosten.' },
+  { url: '/preis', file: 'preis/index.html', title: 'Preise – HEXE Software',
+    description: 'Ehrlich bauen, ohne Kleingedrucktes: keine Abos, keine versteckten Credits. Pilotphase – HEXE vorkonfiguriert ab 111 €.' },
   { url: '/kontakt', file: 'kontakt/index.html', title: 'Kontakt – HEXE Software',
     description: 'Lust auf einen einfacheren Arbeitsalltag? Schreib uns – wir besprechen persönlich, wie HEXE zu deinem Unternehmen passt.' },
 ];

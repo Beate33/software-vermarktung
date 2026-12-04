@@ -12,9 +12,7 @@ import {
   Zap,
   LayoutGrid,
   ShieldCheck,
-  Layers,
   Globe,
-  Gem,
 } from 'lucide-react';
 import './styles.css';
 
@@ -24,7 +22,7 @@ type Page = 'home' | 'preis' | 'kontakt';
 const PAGE_PATH: Record<Page, string> = { home: '/', preis: '/preis', kontakt: '/kontakt' };
 export const PAGE_TITLE: Record<Page, string> = {
   home: 'HEXE – Eine Software. Unendlich individuell.',
-  preis: 'Preis-Modelle – HEXE Software',
+  preis: 'Preise – HEXE Software',
   kontakt: 'Kontakt – HEXE Software',
 };
 export function pageFromPath(path: string): Page {
@@ -132,33 +130,47 @@ export default function App({ initialPath }: { initialPath?: string }) {
     'Wächst mit deinen Anforderungen mit',
   ];
 
-  const pricingModelle = [
+  const pricingWege = [
     {
-      icon: Gem,
-      title: 'Vorkonfigurierte Kauf-Version',
-      text: 'Eine komplett für dich vorkonfigurierte Version von Hexe: Sie wird gekauft, direkt an dich übergeben und ist von Anfang an vollständig angebunden – du kannst sofort starten.',
+      icon: Wand2,
+      title: 'HEXE vorkonfiguriert – einfach loslegen',
+      text: 'Ich richte HEXE für dich ein und du kannst direkt anfangen zu bauen – ob Homepage oder Kundenverwaltung.',
+      prices: ['1 Monat: 111 €', '3 Monate: 333 €'],
+      points: [
+        'Inklusive Freiraum zum Bauen: Hexe setzt deine Ideen um – in einem großzügigen, fairen Rahmen',
+        'Danach zahlst du nur, was du wirklich nutzt',
+      ],
+      highlight: true,
     },
     {
       icon: Globe,
-      title: 'Technik-Affine Lösung',
-      text: 'Für technisch versierte Kunden, die lieber selbst Hand anlegen: eigene externe Datenbank anbinden, eigenes Repository anlegen und Hexe ganz nach eigenen Vorstellungen betreiben. Für die Einrichtung fällt einmalig eine Gebühr an, die laufende Nutzung wird danach individuell geregelt.',
+      title: 'Für Fortgeschrittene',
+      text: 'Du hast schon GitHub und eine eigene Datenbank? Dann bindest du sie selbst an und nutzt einfach HEXE. Sprich mich an – wir finden die passenden Konditionen.',
+      prices: [],
+      points: [],
+      highlight: false,
     },
     {
       icon: ShieldCheck,
-      title: 'Sonderlösung',
-      text: 'Besondere Anforderungen, besondere Lösung: Wir entwickeln gemeinsam ein Konzept, das genau zu deinem Unternehmen passt.',
-    },
-    {
-      icon: Layers,
-      title: 'Rollen-Lösung',
-      text: 'Verschiedene Nutzerrollen mit genau den Rechten und Ansichten, die dein Team wirklich braucht – vom Azubi bis zur Geschäftsführung.',
+      title: 'Online gehen',
+      text: 'Soll dein Projekt live gehen, schauen wir gemeinsam, was zu dir passt. Für Hosting und IT greife ich auf mein Netzwerk zurück – damit du eine Lösung bekommst, die wirklich zu dir passt.',
+      prices: [],
+      points: [],
+      highlight: false,
     },
   ];
 
+  const pricingVorteile = [
+    'In kürzester Zeit zu deinem Ergebnis',
+    'Effektiv gebaut – ohne Umwege',
+    'Alles passt zusammen, statt vieler Einzellösungen',
+    'Funktioniert von Anfang an – nicht nur hübsch, sondern nutzbar',
+  ];
+
   const pricingHighlights = [
-    'Keine versteckten Kosten',
-    'Keine Tages-Limits',
-    'Individuelle Abrechnung',
+    'Keine Abos',
+    'Keine versteckten Credits',
+    'Keine Überraschungen kurz vor dem Ziel',
   ];
 
   return (
@@ -329,13 +341,13 @@ export default function App({ initialPath }: { initialPath?: string }) {
           <section className="hexe-section hexe-pricing">
             <div className="hexe-container hexe-pricing-inner">
               <span className="hexe-eyebrow hexe-eyebrow-light">Preis</span>
-              <h2>So individuell wie deine Anforderungen</h2>
+              <h2>Ehrlich bauen, ohne Kleingedrucktes</h2>
               <p>
-                Vier Wege, Hexe zu nutzen – von der startklaren Kauf-Version bis zur
-                Rollen-Lösung. Keine versteckten Kosten, keine Limits.
+                Keine Abos, keine versteckten Credits, keine Überraschungen kurz vor dem Ziel.
+                Steig jetzt in der Pilotphase ein – ab 111 €.
               </p>
               <button type="button" onClick={goPreis} className="hexe-btn hexe-btn-primary">
-                Preis-Modelle ansehen
+                Preise ansehen
                 <ArrowRight size={18} />
               </button>
             </div>
@@ -348,26 +360,17 @@ export default function App({ initialPath }: { initialPath?: string }) {
           <div className="hexe-container">
             <div className="hexe-section-head">
               <span className="hexe-eyebrow">Preis</span>
-              <h2>Vier Wege, Hexe zu nutzen</h2>
+              <h2>Ehrlich bauen, ohne Kleingedrucktes</h2>
               <p>
-                Jede Lösung wird individuell auf dich zugeschnitten. Wähle die Richtung, die
-                zu deinem Unternehmen passt – den Feinschliff besprechen wir persönlich.
+                Keine Abos, keine versteckten Credits, keine Überraschungen kurz vor dem Ziel.
+                Bei HEXE weißt du von Anfang an, woran du bist.
+              </p>
+              <p className="hexe-pilot-badge">
+                <Sparkles size={14} /> Pilotphase: Steig zu einem besonderen Preis ein und gestalte mit, wie es weitergeht.
               </p>
             </div>
 
-            <div className="hexe-pricing-grid">
-              {pricingModelle.map((m) => (
-                <div className="hexe-pricing-card" key={m.title}>
-                  <div className="hexe-feature-icon">
-                    <m.icon size={22} strokeWidth={2} />
-                  </div>
-                  <h3>{m.title}</h3>
-                  <p>{m.text}</p>
-                </div>
-              ))}
-            </div>
-
-            <div className="hexe-pricing-highlights">
+            <div className="hexe-pricing-highlights hexe-pricing-highlights-row">
               {pricingHighlights.map((h) => (
                 <div className="hexe-pricing-highlight" key={h}>
                   <CheckCircle2 size={18} />
@@ -376,15 +379,53 @@ export default function App({ initialPath }: { initialPath?: string }) {
               ))}
             </div>
 
+            <div className="hexe-pricing-grid">
+              {pricingWege.map((m) => (
+                <div className={`hexe-pricing-card${m.highlight ? ' hexe-pricing-card-highlight' : ''}`} key={m.title}>
+                  <div className="hexe-feature-icon">
+                    <m.icon size={22} strokeWidth={2} />
+                  </div>
+                  <h3>{m.title}</h3>
+                  <p>{m.text}</p>
+                  {m.prices.length > 0 && (
+                    <div className="hexe-price-list">
+                      {m.prices.map((price) => <span className="hexe-price" key={price}>{price}</span>)}
+                    </div>
+                  )}
+                  {m.points.length > 0 && (
+                    <ul className="hexe-price-points">
+                      {m.points.map((point) => (
+                        <li key={point}><CheckCircle2 size={16} /><span>{point}</span></li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            <div className="hexe-section-head hexe-vorteile-head">
+              <h2>Warum HEXE?</h2>
+            </div>
+            <ul className="hexe-benefit-list hexe-vorteile">
+              {pricingVorteile.map((v) => (
+                <li key={v}>
+                  <CheckCircle2 size={18} />
+                  <span>{v}</span>
+                </li>
+              ))}
+            </ul>
+
             <p className="hexe-pricing-note">
-              Die laufende Abrechnung gestalten wir individuell und entwickeln sie gemeinsam
-              mit dir weiter – zum Beispiel nach tatsächlichem Verbrauch. Bei der
-              Technik-Affinen Lösung fällt zusätzlich eine einmalige Anschaffungsgebühr an.
+              Die Konditionen für die Zeit danach legen wir gerade gemeinsam mit unseren ersten
+              Pilotnutzerinnen und -nutzern fest. Was du vereinbarst, gilt für dich – transparent
+              und ohne versteckte Kosten.
+              <br />
+              Kleinunternehmerin – es fällt keine Umsatzsteuer an.
             </p>
 
             <div className="hexe-preis-cta">
               <button type="button" onClick={goKontakt} className="hexe-btn hexe-btn-primary">
-                Persönliches Angebot anfragen
+                Lass uns sprechen
                 <ArrowRight size={18} />
               </button>
             </div>
