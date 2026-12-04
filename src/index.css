@@ -1,3 +1,11 @@
 /* Tailwind ohne Grund-Reset, damit die eigenen Styles des Entwurfs unverändert wirken. */
 @import "tailwindcss/theme" layer(theme);
 @import "tailwindcss/utilities" layer(utilities);
+
+/* Kein weißer Rand: Browser-Standardabstand entfernen, Hintergrund wie die Seite. */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #0f0b1a;
+}
