@@ -782,8 +782,36 @@
     min-height: 140px;
   }
 
+  /* Handy & schmale Fenster: Menü-Knopf statt Reiterleiste */
+  .hexe-header-inner {
+    position: relative;
+  }
+
+  .hexe-header-actions .hexe-menu-btn {
+    display: inline-flex;
+  }
+
   .hexe-nav {
     display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 8px 24px 16px;
+    background: var(--hexe-bg);
+    border-bottom: 1px solid var(--hexe-border);
+  }
+
+  .hexe-nav.hexe-nav-open {
+    display: flex;
+  }
+
+  .hexe-nav .hexe-nav-link {
+    padding: 12px 0;
+    font-size: 16px;
+    border-bottom: 1px solid var(--hexe-border);
   }
 }
 
@@ -882,4 +910,25 @@
 .hexe-vorteile {
   max-width: 520px;
   margin: 0 auto 40px;
+}
+
+
+/* Menü-Knopf (nur auf schmalen Bildschirmen sichtbar) */
+.hexe-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hexe-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--hexe-border);
+  background: var(--hexe-surface);
+  color: var(--hexe-text);
+  cursor: pointer;
 }

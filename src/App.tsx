@@ -13,6 +13,8 @@ import {
   LayoutGrid,
   ShieldCheck,
   Globe,
+  Menu,
+  X,
 } from 'lucide-react';
 import './styles.css';
 
@@ -39,6 +41,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
   // Seite wechseln und Adresse im Browser mitführen (in der Kessel-Vorschau wird das sicher übersprungen).
   const navigate = (next: Page) => {
     setPage(next);
+    setMenuOpen(false);
     try {
       if (window.location.pathname !== PAGE_PATH[next]) window.history.pushState(null, '', PAGE_PATH[next]);
       document.title = PAGE_TITLE[next];
@@ -53,6 +56,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
     return () => window.removeEventListener('popstate', onBack);
   }, []);
   const [scrollToFeatures, setScrollToFeatures] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const featuresRef = useRef<HTMLDivElement>(null);
 
   const [formData, setFormData] = useState({ name: '', email: '', nachricht: '' });
@@ -71,6 +75,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
   };
 
   const goFunktionen = () => {
+    setMenuOpen(false);
     if (page !== 'home') {
       navigate('home');
       setScrollToFeatures(true);
@@ -182,7 +187,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
             <Wand2 size={22} strokeWidth={2} />
             <span>HEXE</span>
           </button>
-          <nav className="hexe-nav">
+          <nav className={`hexe-nav${menuOpen ? ' hexe-nav-open' : ''}`} aria-label="Hauptmenü">
             <a href="/#funktionen" onClick={(e) => { e.preventDefault(); goFunktionen(); }} className="hexe-nav-link">
               Funktionen
             </a>
@@ -193,9 +198,20 @@ export default function App({ initialPath }: { initialPath?: string }) {
               Kontakt
             </a>
           </nav>
-          <button type="button" onClick={goKontakt} className="hexe-btn hexe-btn-small">
-            Anfrage senden
-          </button>
+          <div className="hexe-header-actions">
+            <button type="button" onClick={goKontakt} className="hexe-btn hexe-btn-small">
+              Anfrage senden
+            </button>
+            <button
+              type="button"
+              className="hexe-menu-btn"
+              aria-label={menuOpen ? 'Menü schließen' : 'Menü öffnen'}
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((open) => !open)}
+            >
+              {menuOpen ? <X size={22} /> : <Menu size={22} />}
+            </button>
+          </div>
         </div>
       </header>
 
