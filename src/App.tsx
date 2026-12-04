@@ -212,7 +212,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
     {
       icon: ShieldCheck,
       title: 'Online gehen',
-      text: 'Das Online-Gehen ist eine eigene, zusätzliche Leistung, die nicht im HEXE-Preis enthalten ist. Bei Bedarf ziehe ich dafür passende Fachleute aus meinem Netzwerk hinzu.',
+      text: 'Das Online-Gehen ist eine eigene, zusätzliche Leistung, die nicht im HEXE-Preis enthalten ist. Beate unterstützt dich persönlich beim Einrichten und greift bei Bedarf auf ihr eigenes IT-Netzwerk mit erfahrenen Fachleuten zurück.',
       prices: [],
       points: [],
       highlight: false,
