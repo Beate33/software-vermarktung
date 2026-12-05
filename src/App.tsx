@@ -193,11 +193,12 @@ export default function App({ initialPath }: { initialPath?: string }) {
     {
       icon: Wand2,
       title: 'HEXE vorkonfiguriert – einfach loslegen',
-      text: 'Du bekommst HEXE fertig eingerichtet und kannst sofort loslegen. Im Pilot-Preis ist bereits ein Magiekontingent enthalten – die Kraft, die du zum Bauen brauchst.',
+      text: 'Du bekommst HEXE fertig eingerichtet und kannst sofort loslegen. Im Pilot-Preis ist bereits ein Magiekontingent enthalten – die Kraft, die du zum Bauen brauchst. Die Zahl der Pilotplätze ist begrenzt – bewirb dich jetzt.',
       prices: ['Pilotphase: 49 €'],
       points: [
         'Enthält ein Magiekontingent: die Kraft, die zum Bauen gebraucht wird',
         'Damit baust du direkt los – kleine Webauftritte, eine komplette Website und mehr',
+        'Begrenzte Anzahl an Pilotplätzen',
       ],
       highlight: true,
     },
@@ -430,7 +431,8 @@ export default function App({ initialPath }: { initialPath?: string }) {
               <h2>Ehrlich bauen, ohne Kleingedrucktes</h2>
               <p>
                 Keine Abos, keine versteckten Credits, keine Überraschungen kurz vor dem Ziel.
-                Steig jetzt in der Pilotphase ein – für 49 €.
+                Steig jetzt in der Pilotphase ein – für 49 €. Die Zahl der Pilotplätze ist
+                begrenzt.
               </p>
               <button type="button" onClick={goPreis} className="hexe-btn hexe-btn-primary">
                 Preise ansehen
@@ -452,7 +454,9 @@ export default function App({ initialPath }: { initialPath?: string }) {
                 Bei HEXE weißt du von Anfang an, woran du bist.
               </p>
               <p className="hexe-pilot-badge">
-                <Sparkles size={14} /> Pilotphase: Steig zu einem besonderen Preis ein und gestalte mit, wie es weitergeht.
+                <Sparkles size={14} /> Pilotphase: Die Zahl der Pilotplätze ist begrenzt – bewirb
+                dich jetzt zu einem besonderen Preis (49 €) und sei live dabei, wie hier etwas
+                Großes entsteht.
               </p>
               <p className="hexe-tool-note">
                 HEXE ist ein Entwicklungswerkzeug: Ich biete die Plattform und den Support – der
@@ -515,7 +519,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
 
             <div className="hexe-preis-cta">
               <button type="button" onClick={goKontakt} className="hexe-btn hexe-btn-primary">
-                Lass uns sprechen
+                Jetzt für einen Pilotplatz bewerben
                 <ArrowRight size={18} />
               </button>
             </div>
@@ -687,7 +691,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
             <h2>Impressum</h2>
 
             <p>
-              Angaben gemäß § 5 TMG:
+              Angaben gemäß § 5 DDG:
               <br />
               Beate Hauk
               <br />
