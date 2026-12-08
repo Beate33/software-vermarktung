@@ -162,23 +162,23 @@ export default function App({ initialPath }: { initialPath?: string }) {
   const features = [
     {
       icon: Users,
-      title: 'Kundenverwaltung',
-      text: 'Alle Kontakte, Verläufe und Informationen deiner Kunden übersichtlich an einem Ort – immer griffbereit.',
+      title: 'Du sprichst, Hexe baut',
+      text: 'Du beschreibst in deinen Worten, was entstehen soll. Hexe macht daraus einen Plan, den du in Ruhe liest und freigibst.',
     },
     {
       icon: FileText,
-      title: 'Rechnungen & Angebote',
-      text: 'Automatisiertes Erstellen von Angeboten und Rechnungen – schnell, korrekt und ohne doppelten Aufwand.',
+      title: 'Erst sehen, dann entscheiden',
+      text: 'Jede Änderung siehst du als fertige Vorschau. Gefällt dir etwas nicht, sagst du es einfach, und Hexe ändert es.',
     },
     {
       icon: Settings2,
-      title: 'Komplett individuell',
-      text: 'Hexe passt sich deinem Betrieb an, nicht umgekehrt. So einzigartig wie dein Unternehmen.',
+      title: 'Die Grenze bist du',
+      text: 'Website, Terminbuchung, Kundenverwaltung, Rechnungen, Lager, Auswertungen. Was du beschreiben kannst, kann Hexe bauen.',
     },
     {
       icon: LayoutGrid,
-      title: 'Alles aus einer Hand',
-      text: 'Eine Software statt vieler Insellösungen – dein kompletter Arbeitsalltag gebündelt an einem Ort.',
+      title: 'Es gehört dir',
+      text: 'Dein Code, deine Daten, dein Hoster. Kein Abo, keine Abhängigkeit, kein Umzug irgendwann.',
     },
   ];
 
@@ -194,7 +194,8 @@ export default function App({ initialPath }: { initialPath?: string }) {
       icon: Wand2,
       title: 'HEXE vorkonfiguriert – einfach loslegen',
       text: 'Du bekommst HEXE fertig eingerichtet und kannst sofort loslegen. Im Pilot-Preis ist bereits ein Magiekontingent enthalten – die Kraft, die du zum Bauen brauchst. Die Zahl der Pilotplätze ist begrenzt – bewirb dich jetzt.',
-      prices: ['Pilotphase: 49 €'],
+      prices: ['Pilotphase: 49 €, einmalig'],
+      note: 'Kein Abo, keine Laufzeit.',
       points: [
         'Enthält ein Magiekontingent: die Kraft, die zum Bauen gebraucht wird',
         'Damit baust du direkt los – kleine Webauftritte, eine komplette Website und mehr',
@@ -207,6 +208,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
       title: 'Für Fortgeschrittene',
       text: 'Du hast schon Erfahrung mit GitHub und einer eigenen Datenbank und kannst beides selbst anbinden? Sprich mich an – wir finden die passenden Konditionen für dich.',
       prices: [],
+      note: '',
       points: [],
       highlight: false,
     },
@@ -215,6 +217,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
       title: 'Online gehen',
       text: 'Das Online-Gehen ist eine eigene, zusätzliche Leistung, die nicht im HEXE-Preis enthalten ist. Beate unterstützt dich persönlich beim Einrichten und greift bei Bedarf auf ihr eigenes IT-Netzwerk mit erfahrenen Fachleuten zurück.',
       prices: [],
+      note: '',
       points: [],
       highlight: false,
     },
@@ -229,7 +232,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
 
   const pricingHighlights = [
     'Keine Abos',
-    'Keine versteckten Credits',
+    'Keine versteckten Kosten',
     'Keine Überraschungen kurz vor dem Ziel',
   ];
 
@@ -277,15 +280,15 @@ export default function App({ initialPath }: { initialPath?: string }) {
             <div className="hexe-container hexe-hero-inner">
               <div className="hexe-badge">
                 <Sparkles size={14} />
-                <span>All-in-One für deinen Arbeitsalltag</span>
+                <span>Deine eigene Software, in deinen Worten gebaut</span>
               </div>
               <h1 className="hexe-hero-title">
-                Eine Software. <span className="hexe-highlight">Unendlich individuell.</span>
+                Sag, was du brauchst. <span className="hexe-highlight">Hexe baut es.</span>
               </h1>
               <p className="hexe-hero-sub">
-                Hexe vereint Kundenverwaltung, automatische Rechnungen und Angebote in einer
-                Lösung – perfekt abgestimmt auf dich und so unterschiedlich wie dein
-                Unternehmen selbst.
+                Eine Website mit Terminbuchung. Eine Kundenverwaltung. Rechnungen, die sich von
+                selbst schreiben. Eine Lagerübersicht. Du beschreibst es in deinen Worten, Hexe
+                macht daraus einen Plan und zeigt dir das Ergebnis, bevor etwas fest wird.
               </p>
               <div className="hexe-hero-actions">
                 <button type="button" onClick={goKontakt} className="hexe-btn hexe-btn-primary">
@@ -293,7 +296,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
                   <ArrowRight size={18} />
                 </button>
                 <button type="button" onClick={goFunktionen} className="hexe-btn hexe-btn-ghost">
-                  Funktionen entdecken
+                  So läuft es ab
                 </button>
               </div>
             </div>
@@ -388,6 +391,19 @@ export default function App({ initialPath }: { initialPath?: string }) {
             </div>
           </section>
 
+          {/* Du bist nicht allein damit */}
+          <section className="hexe-section">
+            <div className="hexe-container">
+              <div className="hexe-section-head">
+                <h2>Du bist nicht allein damit</h2>
+                <p>
+                  Hexe kommt fertig eingerichtet. Du loggst dich ein und legst los. Wenn du nicht
+                  weiterkommst, bin ich da. Ich habe das System gebaut und kenne jede Ecke davon.
+                </p>
+              </div>
+            </div>
+          </section>
+
           {/* Benefits / Individualität */}
           <section className="hexe-section hexe-section-alt">
             <div className="hexe-container hexe-benefits">
@@ -430,7 +446,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
               <span className="hexe-eyebrow hexe-eyebrow-light">Preis</span>
               <h2>Ehrlich bauen, ohne Kleingedrucktes</h2>
               <p>
-                Keine Abos, keine versteckten Credits, keine Überraschungen kurz vor dem Ziel.
+                Keine Abos, keine versteckten Kosten, keine Überraschungen kurz vor dem Ziel.
                 Steig jetzt in der Pilotphase ein – für 49 €. Die Zahl der Pilotplätze ist
                 begrenzt.
               </p>
@@ -450,7 +466,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
               <span className="hexe-eyebrow">Preis</span>
               <h2>Ehrlich bauen, ohne Kleingedrucktes</h2>
               <p>
-                Keine Abos, keine versteckten Credits, keine Überraschungen kurz vor dem Ziel.
+                Keine Abos, keine versteckten Kosten, keine Überraschungen kurz vor dem Ziel.
                 Bei HEXE weißt du von Anfang an, woran du bist.
               </p>
               <p className="hexe-pilot-badge">
@@ -486,6 +502,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
                       {m.prices.map((price) => <span className="hexe-price" key={price}>{price}</span>)}
                     </div>
                   )}
+                  {m.note && <p className="hexe-price-note">{m.note}</p>}
                   {m.points.length > 0 && (
                     <ul className="hexe-price-points">
                       {m.points.map((point) => (

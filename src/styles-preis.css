@@ -20,3 +20,11 @@
   font-size: 13px;
   max-width: 480px;
 }
+
+/* Kurzer Zusatz unter dem Pilot-Preis: Kein Abo, keine Laufzeit */
+.hexe-price-note {
+  margin: 10px 0 0;
+  color: var(--hexe-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
