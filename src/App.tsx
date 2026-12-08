@@ -21,6 +21,7 @@ import './styles.css';
 import './styles-preis.css';
 import './styles-illustrations.css';
 import './styles-kontakt.css';
+import './styles-hero.css';
 
 type Page = 'home' | 'preis' | 'kontakt' | 'datenschutz' | 'impressum';
 
@@ -283,8 +284,11 @@ export default function App({ initialPath }: { initialPath?: string }) {
                 <span>Deine eigene Software, in deinen Worten gebaut</span>
               </div>
               <h1 className="hexe-hero-title">
-                Sag, was du brauchst. <span className="hexe-highlight">Hexe baut es.</span>
+                Eine Software.
+                <br />
+                Unendlich individuell.
               </h1>
+              <p className="hexe-hero-subline">Sag, was du brauchst. Hexe baut es.</p>
               <p className="hexe-hero-sub">
                 Eine Website mit Terminbuchung. Eine Kundenverwaltung. Rechnungen, die sich von
                 selbst schreiben. Eine Lagerübersicht. Du beschreibst es in deinen Worten, Hexe

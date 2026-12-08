@@ -1,0 +1,16 @@
+/* Kurze, auffällige Unterzeile direkt unter der großen Hero-Überschrift */
+.hexe-hero-subline {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 2px 0 6px;
+  background: linear-gradient(135deg, var(--hexe-accent-light), var(--hexe-accent-gold));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (max-width: 560px) {
+  .hexe-hero-subline {
+    font-size: 18px;
+  }
+}
